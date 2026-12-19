@@ -1,5 +1,27 @@
 import type { Plugin } from "vuepress";
+import fs from "node:fs";
+import path from "node:path";
 import { IMAGE_SOURCE_HOSTS, rewriteImageUrl } from "../image";
+
+/** 把文本里属于图片域名的地址整体替换成当前图片基地址 */
+const rewriteHostsInText = (text: string): string =>
+  text.replace(/https?:\/\/[^"'\s)]+/gi, (matched: string) => rewriteImageUrl(matched));
+
+/** 递归收集目录下的 .json 文件（public 目录下的数据文件会被原样拷贝，需要一起处理） */
+const collectJsonFiles = (dir: string, files: string[] = []): string[] => {
+  if (!fs.existsSync(dir)) return files;
+
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      collectJsonFiles(full, files);
+    } else if (entry.isFile() && entry.name.endsWith(".json")) {
+      files.push(full);
+    }
+  }
+
+  return files;
+};
 
 /**
  * 构建时把页面里所有图片地址统一重写到 IMAGE_BASE_URL。
@@ -31,13 +53,8 @@ export const imageBasePlugin = (): Plugin => ({
     //    社交分享用的 og:image 还会指向旧图床
     if (typeof page.content === "string") {
       page.content = page.content.replace(
-        /https?:\/\/[^/"'\s)]+/gi,
-        (matched: string) => {
-          const host = matched.replace(/^https?:\/\//i, "").toLowerCase();
-          return IMAGE_SOURCE_HOSTS.includes(host)
-            ? rewriteImageUrl(matched)
-            : matched;
-        }
+        /https?:\/\/[^"'\s)]+/gi,
+        (matched: string) => rewriteImageUrl(matched)
       );
     }
   },
@@ -75,5 +92,25 @@ export const imageBasePlugin = (): Plugin => ({
 
       walk(state.tokens);
     });
+  },
+
+  onGenerated(app) {
+    // public 目录下的 JSON 数据（如 assets/data/essays.json、footprints.json）
+    // 会被原样拷贝到产物里，里面的图片地址客户端会直接使用，
+    // 这里在构建结束后统一改写，避免遗漏。
+    const dest = app.dir.dest();
+    if (!dest) return;
+
+    for (const file of collectJsonFiles(dest)) {
+      try {
+        const content = fs.readFileSync(file, "utf8");
+        const next = rewriteHostsInText(content);
+        if (next !== content) {
+          fs.writeFileSync(file, next);
+        }
+      } catch {
+        // 单个文件处理失败不影响整体构建
+      }
+    }
   },
 });

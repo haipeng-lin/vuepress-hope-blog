@@ -1,5 +1,6 @@
 <script setup>
 import { ref, onMounted } from 'vue';
+import { imageUrl } from '../image';
 
 // 数据
 const essays = ref([]);
@@ -30,7 +31,7 @@ onMounted(async () => {
           <img
             v-for="(img, index) in essay.images"
             :key="index"
-            :src="img"
+            :src="imageUrl(img)"
             :alt="`图片${index + 1}`"
             loading="lazy"
             class="essay-image"
