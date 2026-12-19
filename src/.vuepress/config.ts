@@ -2,6 +2,7 @@ import { defineUserConfig } from "vuepress";
 import { viteBundler } from "@vuepress/bundler-vite";
 import { slimsearchPlugin } from "@vuepress/plugin-slimsearch";
 import { theme } from "./theme";
+import { imageBasePlugin } from "./plugins/image-base";
 
 export default defineUserConfig({
   lang: "zh-CN",
@@ -42,6 +43,8 @@ export default defineUserConfig({
   theme,
 
   plugins: [
+    // 统一把页面里的图片地址重写到 IMAGE_BASE_URL（src/.vuepress/image.ts）
+    imageBasePlugin(),
     slimsearchPlugin({
       // 全文搜索
       indexContent: true,

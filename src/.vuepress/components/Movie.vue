@@ -10,7 +10,7 @@
         <div class="movie-grid">
             <div v-for="movie in movieList" class="movie-grid-item">
                 <div class="poster-wrapper">
-                    <img :src="movie.poster" :alt="movie.title" loading="lazy" />
+                    <img :src="imageUrl(movie.poster)" :alt="movie.title" loading="lazy" />
                     <span class="status-badge">{{ movie.status }}</span>
                     <div class="movie-overlay-info">
                         <!-- 标题 -->
@@ -38,7 +38,7 @@
         <div class="movie-grid">
             <div v-for="tv in tvList" class="movie-grid-item">
                 <div class="poster-wrapper">
-                    <img :src="tv.poster" :alt="tv.title" loading="lazy" />
+                        <img :src="imageUrl(tv.poster)" :alt="tv.title" loading="lazy" />
                     <span class="status-badge">{{ tv.status }}</span>
                     <div class="movie-overlay-info">
                         <!-- 标题 -->
@@ -62,6 +62,7 @@
 
 <script setup>
 import { ref } from "vue";
+import { imageUrl } from "../image";
 
 // 电影列表
 const movieList = ref([
