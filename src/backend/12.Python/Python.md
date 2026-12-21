@@ -224,7 +224,7 @@ plt.show()
 
 结果：
 
-![image-20251231170820736](https://img.haipeng-lin.cn/1767172101179.png)
+![image-20251231170820736](https://pub-acc77c0397fd48d9981228207d9c09e8.r2.dev/1767172101179.png)
 
 ## 绘图
 
@@ -246,7 +246,7 @@ plt.show()
 
 效果：
 
-![image-20251231171536102](https://img.haipeng-lin.cn/1767172536226.png)
+![image-20251231171536102](https://pub-acc77c0397fd48d9981228207d9c09e8.r2.dev/1767172536226.png)
 
 ### 绘图线
 

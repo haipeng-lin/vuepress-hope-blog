@@ -5,7 +5,7 @@ icon: home
 title: 主页
 heroImage: /assets/images/happyhai.svg
 heroText: 愿为江水 与君重逢
-bgImage: https://cdn.haipeng-lin.cn/1784681747002.jpg
+bgImage: https://pub-acc77c0397fd48d9981228207d9c09e8.r2.dev/1784681747002.jpg
 heroFullScreen: false
 projects:
   - name: 碎碎念

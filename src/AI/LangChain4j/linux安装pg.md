@@ -3,7 +3,7 @@ title: Linux安装PostgreSQL
 date: 2025-12-04
 article: false
 
-cover: https://img.haipeng-lin.cn/20251214223315.png
+cover: https://pub-acc77c0397fd48d9981228207d9c09e8.r2.dev/20251214223315.png
 coverStyle:
   layout: left
   ratio: "16:9"
