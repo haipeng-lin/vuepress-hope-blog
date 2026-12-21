@@ -11,8 +11,7 @@
  */
 
 /** 图片基地址：唯一需要修改的地方 */
-export const IMAGE_BASE_URL =
-  "https://pub-acc77c0397fd48d9981228207d9c09e8.r2.dev";
+export const IMAGE_BASE_URL = "https://img.haipeng-lin.cn";
 
 /**
  * 历史图片域名：构建时会被统一重写到 IMAGE_BASE_URL。
